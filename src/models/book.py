@@ -5,7 +5,15 @@ class Book:
         self.year = year
         self.pages = pages
         self.icbn = icbn
+        self.is_available = True
 
     def __str__(self) -> str:
         return f"{self.title}, Автор - {self.author} - {self.year}, страниц - {self.pages}, ICBN - {self.icbn}"
 
+    def borrow(self) -> str:
+        '''Бронирование книги'''
+        if self.is_available:
+            self.is_available = False
+            return f"Книга '{self.title}' выдана"
+        else: 
+            return f"Выдача книги '{self.title}' невозможна!" 
